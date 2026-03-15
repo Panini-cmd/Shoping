@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интернет-магазин планшетов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- jQuery и Toastr (для уведомлений) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+</head>
+<body>
+    <!-- Шапка с корзиной -->
+    <div class="header">
+        <div class="cart-icon" id="cartIcon">
+            🛒 <span id="cartCount">0</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="product">
+            <!-- Галерея: миниатюры слева, крупное изображение справа -->
+            <div class="gallery">
+                <div class="thumbnails">
+                    <!-- В data-large хранится путь к изображению (тот же файл) -->
+                    <img src="img/img1.jpg" data-large="img/img1.jpg" alt="Планшет 1" class="thumbnail">
+                    <img src="img/img2.jpg" data-large="img/img2.jpg" alt="Планшет 2" class="thumbnail">
+                    <img src="img/img3.jpg" data-large="img/img3.jpg" alt="Планшет 3" class="thumbnail">
+                    <img src="img/img4.jpg" data-large="img/img4.jpg" alt="Планшет 4" class="thumbnail">
+                </div>
+                <div class="main-image">
+                    <img src="img/img1.jpg" alt="Главное изображение" id="mainImg">
+                </div>
+            </div>
+
+            <!-- Информация о товаре -->
+            <div class="product-info">
+                <h1>Планшет Apple iPad Air</h1>
+                <p class="price">Цена: $499</p>
+
+                <!-- Виджет количества -->
+                <div class="quantity-control">
+                    <button class="qty-btn minus">-</button>
+                    <input type="text" class="qty-input" value="1" readonly>
+                    <button class="qty-btn plus">+</button>
+                </div>
+
+                <!-- Кнопка покупки -->
+                <button class="buy-btn">КУПИТЬ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно корзины -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Ваша корзина</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Итого: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
